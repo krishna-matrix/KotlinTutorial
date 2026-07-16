@@ -1,0 +1,50 @@
+Data Class:
+
+A data class lets you create data objects
+A data class is one that lets you create objects whose main purpose is to store data. It includes features that are helpful when you’re dealing with data, such as a new implementation of the equals function that checks whether two data objects hold the same property values. This is because if two objects store the same data, they can be considered equal. You define a data class by prefixing a normal class definition with the data keyword.
+
+How to create objects from a data class?
+You create objects from a data class in the same way that you create objects from a normal class: by calling its constructor.
+
+Data classes automatically override their equals function in order to change the behavior of the == operator so that it checks for object equality based on the values of each object’s properties.
+
+In addition to providing a new implementation of the equals function it inherits from the Any superclass, data classes also override the hashCode and toString functions.
+
+Data classes override their inherited behavior
+The equals function compares property values. Data objects are considered equal if their properties hold the same values.
+
+== calls a function named equals
+By default, the equals function checks for equality by checking whether two variables hold references to the same underlying object.
+
+The === operator always lets you check whether two variables refer to the same underlying object.
+
+If you want to check whether two variables refer to the same underlying object, irrespective of their type, you should use the === operator instead of ==. This is because the === operator always evaluates to true if (and only if) the two variables hold a reference to the same underlying object.
+
+== checks for object equivalence.
+=== checks for object identity.
+
+Copy data objects using the copy function
+If you want to create a new copy of a data object, altering some of its properties but leaving the rest intact, you can do so using the copy function. To use, you call the function on the object you want to copy, passing in the names of any properties you wish to alter along with their new values.
+
+The copy function lets you copy a data object, altering some of its properties. The original object remains intact.
+
+As well as the copy function, data classes also provide a set of functions that allow you to split a data object into its component property values in a process called destructuring.
+
+Data classes define componentN functions that let you destructure data objects
+When you define a data class, the compiler automatically adds a set of functions to the class that you can use as an alternate way of accessing its object’s property values. These are known as componentN functions, where N represents the number of the property whose value you wish to retrieve (in order of declaration).
+
+Having generic componentN functions is useful as it provides a quick way of splitting a data object into its component property values, or destructuring it.
+
+Generated functions only use properties defined in the constructor.
+
+Just like any other sort of class, you can also add properties and functions to a data class by including them in the class body. But there’s a Big Catch. When the compiler generates implementations for data class functions, such as overriding the equals function and creating a copy function, it only includes the properties defined in the primary constructor. So if you add properties to a data class by defining them in the class body, they won’t be included in any of the generated functions.
+
+Every data class must have a primary constructor, which must define at least one parameter. Each parameter must be prefixed with val or var.
+
+Initializing many properties can lead to cumbersome code
+imagine if you needed to specify the values of 10, 20, or even 50 properties each time you needed to create a new object. Your code would quickly become much harder to manage. Default parameter values to the rescue!
+
+How to use a constructor’s default values?
+1. Passing values in order of declaration
+2. Using named arguments
+You must pass a value for every argument that doesn’t have a default value assigned to it or your code won’t compile.

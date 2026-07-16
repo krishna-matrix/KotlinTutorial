@@ -1,0 +1,119 @@
+1. Enum classes
+An enum class lets you create a set of values that represent the only valid values for a variable. Each value in an enum class is a constant. Each enum constant exists as a single instance of that enum class.
+
+Requirement: Represent a fixed set of named constants — like states, directions, or modes.
+Key feature: Each constant is a singleton instance of the enum class. Can hold properties and functions.
+
+Enum constructors
+An enum class can have a constructor, used to initialize each enum value. This works because each value defined by the enum class is an instance of that class.
+
+Each value defined in an enum class can override the properties and functions it inherits from the class definition. 
+
+2. Sealed classes
+
+You’ve already seen that enum classes let you create a restricted set of values, but there are some situations where you need a little more flexibility.
+
+Requirement: Represent restricted hierarchies — when a value can be one of a limited set of types, and you want exhaustive when matching.
+Key feature: All direct subclasses must be in the same package/file (since Kotlin 1.5, same package). The compiler knows every possible subtype.
+
+A sealed class is like a souped-up version of an enum class. It lets you restrict your class hierarchy to a specific set of subtypes, each one of which can define its own properties and functions. And unlike an enum class, you can create multiple instances of each type.
+
+3. Nested and inner classes
+
+you want to provide the outer class with extra functionality that’s outside its main purpose, or bring code closer to where it’s being used. You define a nested class by putting it inside the curly braces of the outer class.
+
+A nested class in Kotlin is like a static nested class in Java.
+
+Note that you can’t access a nested class from an instance of the outer class without first creating a property of that type inside the outer class.
+
+Another restriction is that a nested class doesn’t have access to an instance of the outer class, so it can’t access its members. You can’t access Outer’s x property from the Nested class
+
+An inner class can access the outer class members
+If you want a nested class to be able to access the properties and functions defined by its outer class, you can do so by making it an inner class. You do this by prefixing the nested class with inner.
+
+4. Object declaration & Companion object
+Requirement: Create singletons or group static-like utilities.
+
+There are times where you want to make sure that only a single instance of a given type can be created, such as if you want to use a single object to coordinate actions across an entire application. In these situations, you can use the object keyword to make an object declaration.
+
+An object declaration defines a class declaration and creates an instance of it in a single statement. And when you include it in the top level of a source file or package, only one instance of that type will ever be created.
+
+An object declaration defines a class and creates an instance of it in a single statement.
+
+Add an object declaration to a class to create a single instance of that type which belongs to the class.
+
+When you add an object declaration to a class, it creates an object that belongs to that class. One instance of the object is created per class, and it’s shared by all instances of that class.
+
+Once you’ve added an object declaration, you can access the object from the class using the dot notation.
+
+One object per class can be marked as a companion object using the companion prefix. A companion object is like a class object, except that you can omit the object’s name.
+
+A companion object can be used as the Kotlin equivalent to static methods in Java.
+
+To get a reference to a nameless companion object, you use the Companion keyword.
+
+Any functions you add to a companion object are shared by all class instances.
+
+Object expressions:
+An object expression is an expression that creates an anonymous object on the fly with no predefined type.
+
+Suppose that you want to create an object that holds an initial value for x and y coordinates. Instead of defining a Coordinate class and creating an instance of it, you could instead create an object that uses properties to hold the values of the x and y coordinates.
+
+Data objects:
+To make it easier to print the contents of an object declaration, Kotlin has data objects.
+
+Companion objects:
+In Kotlin, a class can have an object: a companion object. You can only have one companion object per class. A companion object is created only when its class is referenced for the first time.
+
+Any properties or functions declared inside a companion object are shared across all class instances.
+
+To create a companion object within a class, use the same syntax for an object declaration but prefix it with the companion keyword:
+
+5. Annotation class
+Requirement: Attach metadata to code elements — classes, functions, parameters — that tools, frameworks, or the compiler can process.
+
+This metadata can be used by:
+
+The compiler 
+Reflection 
+Libraries/frameworks 
+Annotation processors 
+Dependency Injection tools 
+Serialization libraries 
+Android tools 
+Custom runtime logic
+
+
+6. Reflection
+Reflection is one of the most powerful features in Kotlin and Java. Reflection allows Runtime inspection/manipulation of code structure.
+
+It allows a program to:
+Inspect classes at runtime 
+Read properties dynamically 
+Call functions dynamically 
+Access annotations 
+Create objects dynamically 
+Build frameworks/libraries 
+Perform dependency injection 
+Serialization/deserialization 
+ORM/database mapping 
+Dynamic validation
+
+
+7. Value class (formerly inline class)
+Requirement: Wrap a single value for type safety without the overhead of object allocation. The compiler "inlines" it at the call site.
+
+A value class (also known as an inline class) in Kotlin is a specialized class designed to wrap a single property to provide compile-time type safety without runtime performance overhead.
+The Kotlin compiler optimizes value classes by "inlining" them. This means it completely removes the wrapper object at compile time and replaces it with the underlying raw value in the bytecode, eliminating costly heap allocations.
+
+Why Use Value Classes?
+Prevents Parameter Mix-ups: If a function takes multiple String or Int arguments (e.g., width: Int, height: Int), it is easy to pass them in the wrong order. Wrapping them in distinct value classes prevents this entirely at compile time.
+Domain-Specific Meaning: They add clear intent to raw data types, such as enforcing specific units of measurement (e.g., Meter, Seconds).
+Input Validation: You can put validation logic right inside the init block of the value class.
+
+
+Crucial Constraints & Limitations
+Single Property Only: They must contain precisely one read-only (val) property in the primary constructor.
+No Backing Fields: They can have computed properties and functions, but they cannot hold other state or backing fields.
+No Class Inheritance: They cannot extend other classes and are always final. However, they are allowed to implement interfaces.
+Occasional Boxing Overhead: If you pass a value class into a generic parameter, a collection, or cast it to an interface, Kotlin will temporarily wrap ("box") the value into an object, temporarily losing the allocation benefit.

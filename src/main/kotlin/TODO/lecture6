@@ -1,0 +1,93 @@
+Inheritance helps you avoid duplicate code, and improve your flexibility with polymorphism.
+
+When you design with inheritance, you put common code in one class, and then allow other more specific classes to inherit this code. When you need to modify the code, you only have to update it in one place, and the changes are reflected in all the classes that inherit that behavior. The class that contains the common code is called the superclass, and the classes that inherit from it are called subclasses.
+
+A superclass is sometimes called a base class, and a subclass is sometimes called a derived class.
+
+A superclass contains common properties and functions that are inherited by one or more subclasses.
+A subclass can include extra properties and functions, and can override the things that it inherits.
+
+Use IS-A to test your class hierarchy
+Simply ask yourself: “Does it make sense to say type X IS-A type Y?” If it does, then both classes should probably live in the same inheritance hierarchy, as the chances are, they have the same or overlapping behaviors. If it doesn’t make sense, then you know that you need to think again.
+
+Declare the superclass and its properties and functions as open
+To use a class as a superclass, it must be declared as open. Everything you want to override must also be open.
+
+In Kotlin, you can only inherit from superclasses and override their properties and functions if they’ve been prefixed with open. This is the opposite way round to how it works in Java.
+In Java, classes are open by default, and you use final to stop other classes inheriting from them or overriding their instance variables and methods.
+
+How a subclass inherits from a superclass?
+To make a class inherit from another, you add a colon (:) to the class header followed by the name of the superclass. This makes the class a subclass, and gives it all the properties and functions of the class it inherits from.
+
+if the superclass has a primary constructor, then you must call it in the subclass header or your code won’t compile.
+
+How (and when) to override properties?
+You override a property that’s been inherited from a superclass by adding the property to the subclass, and prefixing it with the override keyword.
+
+If you define a property in the superclass using val, you must override it in the subclass if you want to assign a different value to it.
+If a superclass property has been defined using var, you don’t need to override it in order to assign a new value to it, as var variables can be reused for other values. You can instead assign it a new value in the subclass’s initializer block.
+
+Overriding properties lets you do more than assign default values:
+You can override a property’s getter and setter.
+You can override a val property in the superclass with a var property in the subclass.
+You can override a property’s type with one of the superclass version’s subtypes.
+
+If a property in the superclass has been defined using val, you can override it with a var property in the subclass. To do this, simply override the property and declare it to be a var. Note that this only works one way; if you try to override a var property with a val, the compiler will get upset and refuse to compile your code.
+
+How to override functions?
+The function parameters in the subclass must match those in the superclass.
+The function return types must be compatible.
+
+Whatever the superclass function declares as a return type, the overriding function must return either the same type, or a subclass type. A subclass type is guaranteed to do anything its superclass declares, so it’s safe to return a subclass where the superclass is expected.
+
+An overridden function or property stays open until it’s declared final.
+
+Inheritance guarantees that all subclasses have the functions and properties defined in the superclass.
+
+Any place where you can use a superclass, you can use one of its subclasses instead.
+
+When you call a function on the variable, it’s the object’s version that responds.
+
+Being able to use one type of object in a place that explicitly expects a different type is called polymorphism. It’s the ability to provide different implementations for functions that have been inherited from somewhere else.
+Polymorphism means “many forms”. It allows different subclasses to have different implementations of the same function.
+
+If you try to override a var property with a val, your code won’t compile. When you define a class hierarchy, you’re guaranteeing that you can do the same things to a subclass that you can do to a superclass. And if you try to override a var property with a val, you’re telling the compiler that you no longer want to be able to update a property’s value. This breaks the common protocol between the superclass and its subtypes, so the code won’t compile.
+
+Multiple inheritance isn’t allowed in Kotlin, so each subclass can have only one direct superclass.
+
+You can define multiple functions with the same name, just so long as the parameter types are different. This is called overloading (not overriding) and it has nothing to do with inheritance.
+
+=> Function Overloading:
+Definition: Function overloading involves defining multiple functions within the same class that share the same name but have different parameter lists (different number of parameters, different types of parameters, or both).
+
+Purpose: It allows you to provide different implementations of a function based on the types and number of arguments provided at the call site. This enhances code readability and flexibility by allowing a single function name to handle various input scenarios.
+
+Polymorphism: Overloading is an example of compile-time polymorphism (also known as static polymorphism), as the specific function to be called is determined by the compiler based on the function signature (name and parameters).
+
+Location: Occurs within a single class or scope.
+
+Signature: Functions have the same name but different signatures (different number, type, or order of parameters).
+
+Inheritance: Inheritance is not required.
+
+=> Function Overriding:
+Definition: Function overriding involves defining a function in a subclass that has the same name, same parameters, and same return type as a function in its superclass. The superclass function must be marked with the open keyword, and the subclass function must be marked with the override keyword.
+
+Purpose: It allows a subclass to provide its own specific implementation for a method that is already defined in its parent class, thereby customizing or extending the behavior inherited from the superclass.
+
+Polymorphism: Overriding is an example of runtime polymorphism (also known as dynamic polymorphism), as the specific function to be called is determined at runtime based on the actual type of the object.
+
+Location: Occurs between a parent class and a child class (requires inheritance).
+
+Signature: Functions have the exact same name and signature (same parameters and return type).
+
+Inheritance: Requires an inheritance relationship.
+
+overload - same name but different function signature
+override - same name and same function signature
+
+If you change your function signature then it will become function overload.
+
+Type: Single Inheritance
+       Multilevel Inheritance
+       Hierarchical Inheritance

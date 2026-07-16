@@ -1,0 +1,51 @@
+Want to keep a resizeable list that you can keep adding to? Want to sort, shuffle or reverse its contents? Want to find something by name? Or do you want something that will automatically weed out duplicates without you lifting a finger?
+
+Arrays can be useful but there are things an array can’t handle
+
+Even though an array lets you perform many useful actions, there are two important areas in which arrays fall short.
+1. You can’t change an array’s size
+When you create an array, the compiler infers its size from the number of items it’s initialized with. Its size is then fixed forever. The array won’t grow if you want to add a new item to it, and it won’t shrink if you want to remove an item.
+
+2. Arrays are mutable, so they can be updated
+Another limitation is that once you create an array you can’t stop it from being amended.
+
+Kotlin has three main types of collection—List, Set and Map—and each one has its own distinct purpose:
+
+List - when sequence matters (A list allows duplicate values)
+
+Set - when uniqueness matters
+A Set doesn’t allow duplicates, and doesn’t care about the order in which values are held. You can never have more than one element referencing the same object, or more than one element referencing two objects that are considered equal.
+
+Map - when finding something by key matters
+A Map uses key/value pairs. It knows the value associated with a given key. You can have two keys that reference the same object, but you can’t have duplicate keys.
+
+Simple Lists, Sets and Maps are immutable, which means that you can’t add or remove items after the collection has been initialized. If you want to be able to add or remove items, Kotlin has mutable subtypes that you can use instead: MutableList, MutableSet and MutableMap. So if you want all the benefits of using a List and you want to be able to update its contents, use a MutableList.
+
+MutableList is a subtype of List, so you can call the same functions on a MutableList that you can on a List. The big difference, however, is that MutableLists have extra functions that you can use to add or remove values, or update or rearrange existing ones.
+
+Lists allow duplicate values
+There are some situations, however, where using a List (or MutableList) doesn’t quite work.
+
+If you need a collection that doesn’t allow duplicates, you can use a Set: an unordered collection with no duplicate values.
+
+A Set can’t hold duplicate values
+
+The compiler infers the Set’s type by looking at the values that are passed to it when it’s created.
+
+how does a Set decide whether a value is a duplicate?
+Unlike a List, a Set is unordered, and can’t contain duplicate values.
+1. The Set gets the object’s hash code, and compares it with the hash codes of the objects already in the Set.
+2. The Set uses the === operator to compare the new value against any objects it contains with the same hash code.
+3. The Set uses the == operator to compare the new value against any objects it contains with matching hash codes.
+
+A Set is immutable, so you can’t add values to it, or remove existing ones. To do this kind of thing, you’d need to use a MutableSet instead
+
+A Set is an unordered collection so you can’t sort it directly. You can, however, use its toList() function to copy the Set into a List, and you can then sort the List.
+
+A Map is a collection that acts like a property list. You give it a key, and the Map gives you back the value associated with that key. Although keys are usually Strings, they can be any type of object.
+
+Each entry in a Map is actually two objects—a key and a value.
+
+Each key has a single value associated with it. You can have duplicate values, but you can’t have duplicate keys.
+
+A Map is immutable, so you can’t add or remove key/value pairs, or update the value held against a specific key. To perform this kind of action, you need to use a MutableMap instead.

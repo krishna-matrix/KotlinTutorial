@@ -1,0 +1,22 @@
+Generics lets you write code that’s type-safe. It’s what makes the compiler stop you from putting a Volkswagen into a list of Ducks. The compiler knows that you can only put Duck objects into a MutableList<Duck>, which means that more problems are caught at compile-time.
+
+Things you can do with a generic class or interface
+1. Create an instance of a generified class.
+2. Create a function that takes a generic type.
+3. Create a function that returns a generic type.
+4. Create an Interface of a generic type.
+
+The generic type name can be anything that’s a legal identifier, but the convention (which you should follow) is to use “T”. The exception is if you’re writing a collection class or interface, in which case the convention is to use “E” instead (for “Element”), or “K” and “V” (for “Key” and “Value”) if it’s a map.
+
+You can restrict T to a specific supertype
+You can use multiple generic type
+
+generic type can be nullable
+
+Use out to make a generic type covariant:
+If a generic type is covariant, it means that you can use a subtype in place of a supertype.
+
+Use in to make a generic type contravariant:
+in is the polar opposite of out. While out allows you to use a generic subtype in place of a supertype.
+
+When a generic type has no in or out prefix, we say that the type is invariant. An invariant type can only accept references of that specific type.

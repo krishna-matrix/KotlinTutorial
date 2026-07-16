@@ -1,0 +1,20 @@
+What we will cover in this Course:
+1. Kotlin Basics
+2. Variables - String Operation
+3. Control Flow - Conditional expressions and Loops, Operators, Array and its Operations
+4. Function - Function Overloading / Local Variable and Global Variable
+5. OOP vs FP
+6. Class and Object - constructor, init, lateinit
+7. Inheritance - function overload VS function override, Access Modifier or Visibility Modifiers
+8. Abstract and Interface
+9. Data Class
+10. Nulls and Exception
+11. Collections
+12. Generics
+13. Lambda
+14. Built in higher order function
+15. Scope Function
+16. Different type of class(ENUM, Sealed, Nested, Inner) and many more things
+17. Coroutines
+18. Testing
+19. LeftOver

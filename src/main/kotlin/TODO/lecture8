@@ -1,0 +1,129 @@
+abstract classes and interfaces:
+
+Serious Polymorphism
+
+A superclass inheritance hierarchy is just the beginning.
+
+Some classes shouldn’t be instantiated: Declare a class as abstract to stop it from being instantiated
+If you want to prevent a class from being instantiated, you can mark the class as abstract by prefixing it with the abstract keyword.
+
+Abstract or concrete?
+A class that’s not abstract is called concrete.
+
+An abstract class can contain abstract and non-abstract properties and functions. It’s possible for an abstract class to have no abstract members.
+
+Abstract properties and functions don’t need to be marked as open.
+
+If you mark a property or function as abstract, you must mark the class as abstract too. If you put even one abstract property or function in a class, you have to mark the class as abstract or your code won’t compile.
+
+Abstract properties and functions define a common protocol so that you can use polymorphism.
+
+Inheritable function implementations (functions with actual bodies) are useful to put in a superclass when it makes sense. And in an abstract class, it often doesn’t make sense because you may not be able to come up with any generic code that the subclasses would find useful.
+
+Abstract functions are useful because even though they don’t contain any actual function code, they define the protocol for a group of subclasses which you can use for polymorphism.
+
+How to implement an abstract class?
+You declare that a class inherits from an abstract superclass in the same way that you say that a class inherits from a normal superclass: by adding a colon to the class header followed by the name of the abstract class.
+
+You implement abstract properties and functions by overriding each one and providing an implementation. This means that you need to initialize any abstract properties, and you need to provide a body for any abstract functions.
+
+When you implement abstract properties and functions, you must follow the same rules for overriding that you use for overriding normal properties and functions:
+* When you implement an abstract property, it must have the same name, and its type must be compatible with the type defined in the abstract superclass. In other words, it must be the same type, or one of its subtypes.
+* When you implement an abstract function, it must have the same function signature (name and arguments) as the function that’s defined in the abstract superclass. Its return type must be compatible with the declared return type.
+
+You MUST implement all abstract properties and functions.
+
+Every property and function in a concrete class must be implemented so that the compiler knows what to do when they’re accessed.
+Only abstract classes can have abstract properties or functions. If a class has any properties or functions that are marked as abstract, the entire class must be abstract.
+
+When a subclass inherits from an abstract superclass, the subclass can still define its own functions and properties.
+
+Key Characteristics and Rules
+Cannot be Instantiated: You can never create an instance of an abstract class directly using AbstractClassName().
+
+Must be Inherited: To use the functionality defined within an abstract class, you must create a concrete subclass that inherits from it.
+
+Contains Abstract Members: Abstract classes can declare abstract members (properties and functions) that do not have an implementation in the base class.
+
+Subclasses Must Implement: Any non-abstract subclass must provide concrete implementations for all abstract members defined in the parent abstract class.
+
+Open by Default: Unlike normal Kotlin classes (which are final by default), abstract classes are implicitly open. You do not need to explicitly use the open keyword on an abstract class itself.
+
+Abstract Members are Open: Similarly, abstract functions and properties are also implicitly open, allowing them to be overridden in subclasses.
+
+Independent classes can have common behavior
+
+If two classes fail the IS-A test, this indicates that they probably don’t belong in the same superclass hierarchy.
+When you have independent classes that exhibit common behavior, you can model this behavior using an interface. So what’s an interface?
+
+An interface lets you define common behavior OUTSIDE a superclass hierarchy.
+
+Interfaces are similar to abstract classes in that they can’t be instantiated, and they can define abstract or concrete functions and properties, but there’s one key difference: a class can implement multiple interfaces, but can only inherit from a single direct superclass.
+
+Interface functions can be abstract or concrete.
+
+When you add an abstract function to an interface, there’s no need to prefix the function name with the abstract keyword, as you would if you were adding an abstract function to an abstract class. With an interface, the compiler automatically infers that a function with no body must be abstract, so you don’t have to mark it as such.
+
+You can also add concrete functions to interfaces by providing the function with a body.
+
+How to define interface properties?
+You add a property to an interface by including it in the interface body. This is the only way in which you can define an interface property, as unlike abstract classes, interfaces can’t have constructors.
+
+Unlike properties in abstract classes, properties that are defined in an interface can’t store state, and therefore can’t be initialized. You can, however, return a value for a property by defining a custom getter using code like this:
+
+Declare that a class implements an interface then override its properties and functions
+You mark that a class implements an interface in a similar way to how you mark that a class inherits from a superclass: by adding a colon to the class header followed by the name of the interface.
+
+Unlike when you declare that a class inherits from a superclass, you don’t put parentheses after the interface name. This is because the parentheses are only needed in order to call the superclass constructor, and interfaces don’t have constructors.
+
+Just like abstract superclasses, any concrete classes that implement the interface must have a concrete implementation for any abstract properties and functions.
+
+Concrete classes can’t contain abstract properties and functions, so they must implement all of the abstract properties and functions that they inherit.
+
+How to implement multiple interfaces?
+You declare that a class (or interface) implements multiple interfaces by adding each one to the class header, separating each one with a comma.
+
+If a class inherits multiple implementations of the same function or property, the class must provide its own implementation, or specify which version of the function or property it should use. If, for example, the A and B interfaces both include a concrete function named myFunction, and the X class implements both interfaces, the X class must provide an implementation of myFunction so that the compiler knows how to handle a call to this function:
+
+How do you know whether to make a class, a subclass, an abstract class, or an interface?
+A Kotlin class can have only one parent (superclass), and that parent class defines who you are. But you can implement multiple interfaces, and those interfaces define the roles that you can play.
+
+* Make a class with no superclass when your new class doesn’t pass the IS-A test for any other type.
+* Make a subclass that inherits from a superclass when you need to make a more specific version of a class and need to override or add new behaviors.
+* Make an abstract class when you want to define a template for a group of subclasses. Make the class abstract when you want to guarantee that nobody can make objects of that type.
+* Make an interface when you want to define common behavior, or a role that other classes can play, regardless of where these classes are in the inheritance tree.
+
+Interfaces and abstract classes live to be implemented or inherited from. The compiler knows this, so behind the scenes, every interface and abstract class is implicitly open, even if it isn’t marked as such.
+
+Delegation:
+
+Interfaces are useful, but if your interface contains many functions, its child classes can end up with a lot of boilerplate code. If you only want to override a small part of a class's behavior, you need to repeat yourself a lot.
+
+Boilerplate code is a chunk of code that is reused with little or no alteration in multiple parts of a software project.
+
+In Kotlin, you can delegate the interface implementation to a class instance using the by keyword
+
+1. State: The "Backing Field" Difference
+The biggest technical difference is that abstract classes can store state, while interfaces cannot.
+Abstract Classes: Can have properties with "backing fields" (actual memory to hold a value).
+Interfaces: Can declare properties, but they must be abstract or provide a custom getter/setter. They cannot store a value directly in memory within the interface itself.
+
+2. Constructors
+Abstract Classes: Can have constructors and init blocks to initialize their shared state.
+Interfaces: Cannot have constructors.
+
+3. Inheritance vs. Implementation
+Single vs. Multiple: A class can inherit from only one abstract class, but it can implement multiple interfaces.
+Hierarchy: Abstract classes define what a class is (a fundamental identity), while interfaces define what a class can do (a capability or contract).
+
+Summary Comparison
+Feature 		Interface									Abstract Class
+State			No backing fields (no real variables)		Can have backing fields (can store data)
+Constructors	Not allowed									Fully supported
+Inheritance		Multiple (class can implement many)			Single (class can inherit only one)
+Methods			Abstract or default bodies					Abstract or concrete bodies
+
+Why have both?
+They serve different architectural goals:
+Use Abstract Classes for "Is-A" relationships where multiple related classes share a common base structure and data (e.g., Dog is an Animal).
+Use Interfaces for "Can-Do" relationships to add specific skills to unrelated classes (e.g., both a Bird and a Plane can implement Flyable, but they aren't the same "thing").

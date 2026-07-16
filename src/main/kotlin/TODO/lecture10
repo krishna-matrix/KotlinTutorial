@@ -1,0 +1,111 @@
+Why have nullable types?
+A nullable type is one that allows null values. Unlike other programming languages, Kotlin tracks values that can be null to stop you from performing invalid actions on them. Performing invalid actions on null values is the most common cause of runtime problems in other languages such as Java, and can cause your application to crash in a heap when you least expect it. These problems, however, rarely happen in Kotlin because of its clever use of nullable types.
+
+You declare that a type is nullable by adding a question mark (?) to the end of the type.
+
+When you define a function (or constructor) with a nullable parameter, you must still provide a value for that parameter when you call the function, even if that value is null. Just like with non-nullable parameter types, you can’t omit a parameter unless it’s been assigned a default value.
+
+The compiler sees that the variable needs to be able to hold null values, but as it has no information about any other kinds of object it might need to hold, it creates a variable that can only hold a value of null. This probably isn’t what you want, so if you’re going to initialize a variable with a null value, make sure you specify its type.
+
+Keep things safe with safe calls
+A safe call lets you access functions and properties in a single operation without you having to perform a separate null-check.
+
+?. is the safe call operator. It lets you safely access a nullable type’s functions and properties.
+
+You can chain safe calls together
+Another advantage of using safe calls is that you can chain them together to form expressions that are powerful yet concise.
+
+Use let to run code if values are not null
+When you use nullable types, you may want to execute code if (and only if) a particular value is not null.
+
+The Elvis operator ?: is a safe version of an if expression. It returns the value on its left if that is not null. Otherwise, it returns the value on its right.
+
+The !! operator deliberately throws a NullPointerException
+The not-null assertion operator, or !!, is different to the other methods for dealing with nulls that we’ve looked.
+
+Instead of making sure that your code is safe by handling any null values, the not-null assertion operator deliberately throws a NullPointerException if something turns out to be null.
+
+An exception is thrown in exceptional circumstances
+an exception is a type of warning about exceptional situations that pop up at runtime. It’s a way for code to say “Something bad happened, I failed”.
+
+You can catch exceptions that are thrown
+
+When an exception gets thrown, you have two options for dealing with it:
+1. You can leave the exception alone.  (Just display error and stop application)
+2. You can catch the exception and handle it. (Handle the problem and continue the application)
+
+Catch exceptions using a try/catch
+You catch exceptions by wrapping the risky code in a try/catch block. A try/catch block tells the compiler that you know an exceptional thing could happen in the code you want to execute, and that you’re prepared to handle it. The compiler doesn’t care how you handle it; it cares only that you say you’re taking care of it.
+
+Use finally for the things you want to do no matter what
+If you have important cleanup code that you want to run regardless of an exception, you can put it in a finally block. The finally block is optional, but it’s guaranteed to run no matter what.
+
+An exception is an object of type Exception
+every exception has a function named printStackTrace that you can use to print the exception’s stack trace.
+
+Use a safe cast (as?) to avoid getting a ClassCastException.
+"as? lets you perform a safe explicit cast. If the cast fails, it returns null."
+
+You can also create your own types of exception by defining a new class with Exception as its superclass.
+
+EXCEPTION RULES:
+1. You can’t have a catch or finally without a try.
+2. You can’t put code between the try and the catch, or the catch and the finally.
+3. A try must be followed by either a catch or a finally.
+4. A try can have multiple catch blocks.
+
+1. Most Common Runtime Exceptions
+These occur during program execution and are often caused by logical errors:
+NullPointerException: Raised when you try to access a property or method on a null object (often via the !! operator).
+
+ArithmeticException: Thrown for impossible math operations, like division by zero.
+
+IndexOutOfBoundsException: Occurs when accessing a list or array index that doesn't exist.
+
+IllegalArgumentException: Triggered when a method receives a parameter it cannot process (e.g., a negative number for age).
+
+NumberFormatException: Raised when trying to convert a string (like "abc") into a number.
+
+IllegalStateException: Signals that a method has been invoked at an illegal or inappropriate time (e.g., trying to start a service that is already running).
+
+2. External Resource Exceptions
+These typically involve interactions with files, networks, or databases:
+IOException: The general base class for input/output failures.
+
+FileNotFoundException: Specifically when a file at a given path cannot be found.
+
+SocketException: Raised during network communication issues.
+
+SQLException: Occurs during database access or query errors.
+
+3. Serious System Errors
+These are usually non-recoverable system-level problems that you generally should not catch:
+OutOfMemoryError: The JVM has run out of memory.
+
+StackOverflowError: Usually caused by deep or infinite recursion.
+
+AssertionError: Thrown when an assert statement fails.
+
+
+1. Most Common Properties
+e.message: Returns the detail message string (the "why" of the error).
+e.cause: Returns the underlying cause of the exception (if another exception triggered this one).
+e.localizedMessage: Similar to message, but can be overridden to provide a language-specific description for the user.
+
+2. Stack Trace Manipulation
+If you don't want to print the trace to the console immediately, you can inspect it programmatically:
+e.stackTrace: Returns an array of StackTraceElement. Each element gives you access to the fileName, className, methodName, and lineNumber.
+Usage: val line = e.stackTrace[0].lineNumber
+e.stackTraceToString(): (Kotlin extension) Converts the entire stack trace into a single String, making it easy to send to a server or save to a database.
+
+3. Utility Functions
+e.toString(): Returns a short description of the throwable, typically the class name + the message.
+e.addSuppressed(otherException): If multiple errors occur (like in a "try-with-resources" scenario), you can attach secondary errors to the primary one.
+e.suppressedExceptions: Returns an array of all exceptions that were suppressed.
+
+4. Custom Properties
+If you are catching a Custom Exception (like the MyApiException we discussed earlier), you can access any properties you defined:
+kotlin
+catch (e: MyApiException) {
+    println(e.errorCode) // Accessing your custom 'errorCode' property
+}

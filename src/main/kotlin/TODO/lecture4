@@ -1,0 +1,32 @@
+Use fun to define a function. Use functions to organize your code and make it more reusable.
+
+Function parameters are written within parentheses ().
+Each parameter must have a type, and multiple parameters must be separated by commas ,.
+The return type is written after the function's parentheses (), separated by a colon :.
+The body of a function is written within curly braces {}.
+The return keyword is used to exit or return something from a function.
+
+A function uses parameters. A caller passes it arguments.
+
+Arguments are the things you pass into the functions. An argument lands face-down into a parameter. And a parameter is nothing more than a local variable: a variable with a name and type that’s used inside the body of the function.
+if a function has a parameter, you must pass it something.
+
+Default parameter values:
+fun printMessage(message: String, data: String = "Not Provided") {
+    println("$message $data")
+}
+
+
+You can get things back from a function.
+
+If you declare that a function returns a value, then you must return a value of the declared type.
+
+fun getSum(a: Int, b: Int): Int{
+return a + b
+}
+
+Functions with single-expression bodies:
+If you have a function whose body consists of a single expression,
+you can simplify the code by removing the curly braces and return statement from the function declaration.
+
+fun max(a: Int, b:Int):Int = if(a>b) a else b

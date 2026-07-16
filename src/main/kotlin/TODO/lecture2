@@ -1,0 +1,41 @@
+Variables:
+
+val m = 4	// Variable declared with initialization
+
+val d: Int 	// Variable declared without initialization
+d = 3		// Variable initialized
+
+// Variables can be read because they have been initialized
+println(d) // 3
+println(m) // 4
+println("number is $m")
+
+In order to create a variable, the compiler needs to know three things:
+1. What the variable’s name is.
+2. Whether or not the variable can be reused.
+3. What type of variable it is.
+
+Use var to define a variable whose value may change.
+Use val to define a value whose value will stay the same.
+
+Kotlin's ability to infer the type is called type inference
+
+Explicitly declare a variable’s type:
+var x: Int = 3
+
+The Kotlin compiler will only let you assign a value to a variable if the value and variable are compatible.
+If the value is too large or it’s the wrong type, the code won’t compile.
+
+Assigning a value to another variable:
+var x = 5		//It is an Integer Object
+var y = x		//In order to store Int it should be Int
+var z: Long = x  (We need to convert the value)
+
+How to convert a numeric value to another type?
+var z: Long = x.toLong()
+
+Every numeric type has the following conversion functions: toByte(), toShort(), toInt(), toLong(), toFloat() and toDouble().
+
+Store multiple values in an array
+var myArray = arrayOf(1,2,3)
+println(myArray[0])

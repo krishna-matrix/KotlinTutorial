@@ -1,0 +1,110 @@
+Lambda and higher-order function:
+
+Why Lambdas Were Introduced
+ -> Eliminating "Boilerplate" Code
+ -> Treating Functions as "First-Class Citizens"
+ -> Powering the Standard Library
+ -> Performance Optimizations
+
+ A lambda expression, or lambda, is a type of object that holds a block of code. You can assign a lambda to a variable, just as you can any other sort of object, or pass a lambda to a function which can then execute the code it holds. This means that you can use lambdas to pass specific behavior to a more generalized function.
+
+ 1. The lambda starts and ends with curly braces {}. All lambdas are defined within curly braces, so they can’t be omitted.
+ 2. Inside the curly braces, the lambda defines a single Int parameter named x using x: Int. Lambdas can have single parameters (as is the case here), multiple parameters, or none at all.
+ 3. The parameter definition is followed by ->. -> is used to separate any parameters from the body. It’s like saying “Hey, parameters, do this!”.
+ 4. Finally, the -> is followed by the lambda body—in this case, x + 5. This is the code that you want to be executed when the lambda runs. The body can have multiple lines, and the last evaluated expression in the body is used as the lambda’s return value.
+
+ Lambda expressions have a type
+ Just like any other sort of object, a lambda has a type. The difference with a lambda’s type, however, is that it doesn’t specify a class name that the lambda implements. Instead, it specifies the type of the lambda’s parameters and return value.
+
+ A lambda’s type is also known as a function type.
+ A lambda’s type takes the form:  (parameters) -> return_type
+
+ A function that uses a lambda as a parameter or return value is known as a higher-order function.
+
+ Use typealias to provide a different name for an existing type
+ A type alias lets you provide an alternative name for an existing type, which you can then use in your code.
+
+ The built-in higher-order functions can be broadly categorized into three main groups:
+
+ 1. Scope Functions {let, run, with, also, apply}
+ 2. Collection Operations
+ 3. Utility & Control Flow
+
+ As many of Kotlin’s higher-order functions are designed to work with collections, we’re going to introduce you to some of the most useful higher order functions defined in Kotlin’s collections package.
+
+ It is hard to say how many HOF are there in Kotlin. But we will cover most of them.
+
+ Transform - 7
+ 1. map
+ 2. mapIndexed
+ 3. mapNotNull
+ 4. mapKeys
+ 5. mapValues
+ 6. flatMap
+ 7. flatten
+
+ Filter - 8
+ 8. filter
+ 9. filterNot
+ 10. filterIndexed
+ 11. filterIsInstance
+ 12. filterNotNull
+ 13. partition
+ 14. takeWhile
+ 15. dropWhile
+
+ Reduce - 12
+ 16. fold
+ 17. foldRight
+ 18. reduce
+ 19. runningFold
+ 20. runningReduce
+ 21. sumOf
+ 22. any
+ 23. all
+ 24. none
+ 25. count
+ 26. takeIf
+ 27. takeUnless
+
+ Ordering - 7
+ 28. sortedBy
+ 29. sortedByDescending
+ 30. sortedWith
+ 31. minBy
+ 32. minByOrNull
+ 33. maxBy
+ 34. maxByOrNull
+
+ Grouping -  3
+ 35. groupBy
+ 36. associateBy
+ 37. associateWith
+
+ Flatten/Window - 4
+ 38. distinct
+ 39. distinctBy
+ 40. chunked
+ 41. windowed
+
+ Zip & Join - 14
+ 42. zip
+ 43. unzip
+ 44. zipWithNext
+ 45. joinToString
+ 46. forEach
+ 47. forEachIndexed
+ 48. onEach
+ 49. find/findLast
+ 50. first/last
+ 51. indexOf / indexOfFirst / indexOfLast
+ 52. asSequence
+ 53. generateSequence
+ 54. sequence { } builder + yield / yieldAll
+ 55. Useful Operator (plus/minus intersect union subtract)
+
+ Closure:
+ lambda can access its closure
+ a closure is a function that can access and, also modify variables from its outer scope, even after that outer scope has finished executing
+
+ chain function calls together

@@ -1,0 +1,94 @@
+The Four Access Modifiers
+Kotlin uses four modifiers, with public being the default if none is specified.
+
+Modifier 				Description											Scope
+public					Default;visible everywhere.							Project-wide.
+private					Visible only within the containing file or class.	Same file or class.
+internal				Visible to any client within the same module.		Module-wide.
+protected				Visible in the class and its subclasses.			Inheritance hierarchy.
+
+| Context      | public  | private    | protected  | internal  |
+| ------------ | ------  | --------   | ---------  | --------  |
+| Top-level    | ✔       | ✔ (file)  | ❌         | ✔         |
+| Class member | ✔       | ✔         | ✔          | ✔         |
+| Subclass     | ✔       | ❌        | ✔          | ✔         |
+| Same module  | ✔       | ❌        | ❌         | ✔         |
+| Other module | ✔       | ❌        | ❌         | ❌        |
+
+What happens if a function is private in a class?
+In Kotlin: private members of a class are accessible ONLY inside that class’s body.
+That’s it.
+No subclasses.
+No objects.
+No same package.
+
+Why?
+private means not inherited
+The subclass does not even know the function exists
+Private members are NOT part of inheritance
+
+Can an object of the same class access a private function?
+❌ NO
+
+In Java, this is allowed.
+In Kotlin, it is NOT allowed.
+
+A module and a package are not the same. They operate at different levels of code organization.
+
+What is a Package?
+A package is a logical grouping of related classes and functions, similar to a folder on your computer.
+
+Purpose: It prevents naming conflicts (e.g., you can have two User classes if they are in different packages).
+
+Declaration: Defined at the top of a Kotlin file using the package keyword.
+
+Scope: Visibility modifiers like private can restrict access to the same file, but Kotlin does not have a "package-private" modifier like Java does.
+
+What is a Module?
+A module is a set of Kotlin files that are compiled together. It is a higher-level container that often includes many packages.
+
+Definition: A module is typically a single Gradle project, a Maven module, or an IntelliJ IDEA module.
+
+Access Control: This is where the internal modifier comes in. Anything marked internal is visible to every file in that module but hidden from any other module that uses it as a dependency.
+
+Key Differences
+Feature 			Package											Module
+Level				Low-level (code organization)					High-level (compilation unit)
+Structure			Groups related classes							Groups related packages
+Modifier			No specific modifier (uses private)				Uses the internal modifier
+Physical Form		Usually represented by a folder					Usually represented by a .jar or .aar file
+Example				com.example.ui									app-core-library
+
+Analogy: If your project is a Building, a Module is an entire floor (like the "Accounting Floor"), and a Package is a specific room on that floor (like "Tax Records").
+
+In Kotlin, a module is required to manage code at a compilation and architectural level rather than just a logical one. While packages organize code for the developer, modules organize code for the compiler and the build system.
+
+The main requirements and reasons for using modules include:
+1. Strict Visibility Control (internal)
+Modules are the only way to use the internal access modifier.
+Encapsulation: You can hide complex implementation details within a module while only exposing a simple public API.
+
+Architectural Guardrails: Unlike packages, the compiler enforces module boundaries. If a class is internal to Module A, code in Module B cannot access it, preventing "accidental" tight coupling.
+
+2. Improved Build Performance
+For large projects, putting everything in one "monolith" makes builds very slow.
+Parallel Compilation: Modern build systems like Gradle can compile independent modules at the same time.
+
+Incremental Builds: If you change code in one module, the compiler only rebuilds that specific module instead of the entire application.
+
+3. Code Reusability and Portability
+Shared Libraries: You can create a "Core" module (e.g., for networking or database logic) and use it across multiple different apps or platforms.
+
+Kotlin Multiplatform (KMP): Modules are required to share code between Android, iOS, and Web. You can have a "Shared" module for business logic while keeping UI modules platform-specific.
+
+4. Team Scalability
+Ownership: Large teams can be assigned to specific modules (e.g., one team owns the :feature:payments module). This reduces code conflicts because different teams are rarely touching the same files.
+
+Independent Testing: You can run tests for just one module without waiting for the entire project's test suite to execute.
+
+Summary Comparison
+Feature 				Package									Module
+Enforcement				Logical only (easy to bypass)			Compiler-enforced
+Build Impact			None									Major (enables parallel/incremental builds)
+Access Control			No specific modifier					Uses internal modifier
+Typical 				Use	Grouping similar classes			Grouping related features/layers

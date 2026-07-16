@@ -1,0 +1,99 @@
+Kotlin provides if and when for checking conditional expressions.
+
+If you have to choose between if and when, we recommend using when because it:
+Makes your code easier to read.
+Makes it easier to add another branch.
+Leads to fewer mistakes in your code.
+
+//Read Input
+val username = readLine()					 //	 read whatever in the line
+val username = readln() 					 //	 use when input is not null
+
+when:
+Place the value you want to evaluate within parentheses ().
+Place the branches within curly braces {}.
+Use -> in each branch to separate each check from the action to take if the check is successful.
+
+when can be used either as a statement or as an expression. A statement doesn't return anything but performs actions instead.
+
+=> using when as a statement
+
+val obj = "Hello"
+when (obj) {
+    "1" -> println("One")                   // Checks whether obj equals to "1"
+    "Hello" -> println("Greeting")          // Checks whether obj equals to "Hello"
+     else -> println("Unknown")             // Default statement
+}
+
+=> using when as an expression
+
+val obj = "Hello"
+val result = when (obj) {
+    "1" -> "One"                            // If obj equals "1", sets result to "one"
+    "Hello" -> "Greeting"                   // If obj equals "Hello", sets result to "Greeting"
+     else -> "Unknown"                      // Sets result to "Unknown" if no previous condition is satisfied
+}
+println(result)                             // Greeting
+
+=> using when without subject
+
+val trafficLightState = "Red"               // This can be "Green", "Yellow", or "Red"
+    val trafficAction = when {
+        trafficLightState == "Green" -> "Go"
+        trafficLightState == "Yellow" -> "Slow down"
+        trafficLightState == "Red" -> "Stop"
+        else -> "Malfunction"
+    }
+    println(trafficAction)                  // Stop
+
+
+Loops:
+
+The two most common loop structures in programming are for and while.
+Use for to iterate over a range of values and perform an action.
+Use while to continue an action until a particular condition is satisfied.
+
+Return, break and continue:
+Kotlin has three ways of jumping out of a loop. These are:
+* return: As you already know, this returns from the enclosing function.
+* break : This terminates (or jumps to the end of) the enclosing loop.
+* continue : This moves to the next iteration of the enclosing loop.
+
+return VS break:
+Target of Termination: return terminates a function/anonymous function; break terminates a loop or switch statement.
+Return Value: return can provide a value back to the caller; break does not.
+Execution Flow: return transfers control back to the point where the function was called; break transfers control to the statement immediately following the terminated loop/switch.
+Context: return is specific to functions; break is specific to loops and switch statements.
+
+Using labels with break and continue
+If you have nested loops, you can explicitly specify which loop you want to jump out of by prefixing it with a label.
+A label is comprised of a name, followed by the @ symbol.
+
+OPERATORS:
+1. ARITHMETIC OPERATORS
+2. ASSIGNMENT OPERATORS
+3. UNARY OPERATORS
+4. COMPARISON OPERATORS
+5. EQUALITY OPERATORS
+6. Referential Equality (memory address-based)
+7. RANGE OPERATORS
+8. LOGICAL OPERATORS
+9. TYPE CHECKING AND CASTING OPERATORS
+10. INDEXED ACCESS OPERATORS & NULL SAFETY OPERATORS: Discuss Later
+
+Array Operations:
+
+Store multiple values in an array
+var myArray = arrayOf(1,2,3)
+
+How to explicitly define the array’s type?
+var myArray: Array<Byte> = arrayOf(1, 2, 3)
+
+Declaring a variable using val means that you can’t reuse the variable for another object.
+You can, however, still update the object itself.
+
+Array Declaration and Initialization
+Basic Properties and Access
+Iteration and Traversal
+Common Array Operations (Standard Library Functions)
+Array Comparison
